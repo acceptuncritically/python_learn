@@ -1,0 +1,4 @@
+double(4,1) 最长为4位 指定为1位小数
+age tinyint unsigned
+char(10)-->性能好      用户名 username->varchar
+varchar(10)-->性能差   性别 gender char
