@@ -150,6 +150,7 @@ activemq-data/
 *.sage.py
 
 # Environments
+# 本地私密配置（数据库密码、API Key 等）只放在 .env，禁止提交到 GitHub
 .env
 .envrc
 .venv
@@ -218,3 +219,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# 本项目补充：本地生成文件 / 环境相关，不提交到 GitHub
+# ---------------------------------------------------------------------------
+
+# PyCharm 项目配置
+.idea/
+
+# PyCharm 自动生成的备份文件（如 xxx.py~）
+*.py~
+
+# 向量库与运行缓存（可以用代码重新生成，不要提交）
+**/chroma_db/
+**/chroma_db_*/
+**/chroma/
+**/chat_history/
+
+# 文件内容哈希缓存
+md5.txt
+md5.text

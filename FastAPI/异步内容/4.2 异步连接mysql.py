@@ -1,7 +1,14 @@
 #!/usr/bin/env python
 # -*- coding:utf-8 -*-
 import asyncio
+import os
+
 import aiomysql
+from dotenv import load_dotenv
+
+# 从项目根目录的 .env 读取数据库密码（密码不写进代码，.env 已被 .gitignore 忽略）
+load_dotenv()
+MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
 
 
 async def execute(host, password):
@@ -33,8 +40,8 @@ async def execute(host, password):
 
 async def main():
     task_list = [
-        execute('127.0.0.1', "331721"),
-        execute('', "331721")
+        execute('127.0.0.1', MYSQL_PASSWORD),
+        execute('', MYSQL_PASSWORD)
     ]
 
     # 使用 asyncio.gather 并发运行任务

@@ -1,9 +1,21 @@
+import os
 from typing import Dict
+from urllib.parse import quote_plus
+
+from dotenv import load_dotenv
 from tortoise.contrib.fastapi import register_tortoise
 from fastapi import FastAPI
+
+# 从项目根目录的 .env 读取数据库配置（密码不写进代码，.env 已被 .gitignore 忽略）
+load_dotenv()
+
+DB_USER = os.getenv("MYSQL_USER", "root")
+DB_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
+DB_HOST = os.getenv("MYSQL_HOST", "127.0.0.1")
+DB_PORT = os.getenv("MYSQL_PORT", "3306")
+DB_NAME = "fastapi_db"
+
 app = FastAPI()
-
-
 
 TORTOISE_ORM: Dict = {
     "connections": {
@@ -11,8 +23,8 @@ TORTOISE_ORM: Dict = {
         # "default": "sqlite://db.sqlite3",
         # 生产环境示例: PostgreSQL
         # "default": "postgres://user:password@localhost:5432/dbname",
-        # 生产环境示例: MySQL
-        "default": "mysql://root:331721@127.0.0.1:3306/fastapi_db",
+        # 生产环境示例: MySQL（账号密码从 .env 读取）
+        "default": f"mysql://{DB_USER}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}",
     },
     "apps": {
         "models": {

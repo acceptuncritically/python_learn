@@ -2,6 +2,8 @@
 
 默认连接本机 PostgreSQL 的 my_practice 库，所有会话记忆都保存在这里，
 不需要另建 insurance 库。
+
+密码等敏感信息只放在同目录的 .env（已被 .gitignore 忽略），不要写死在代码里。
 """
 
 from pathlib import Path
@@ -31,7 +33,7 @@ class DatabaseSettings(EnvSettings):
     port: int = Field(alias="DB_PORT", default=5432)
     name: str = Field(alias="DB_NAME", default="my_practice")
     user: str = Field(alias="DB_USER", default="postgres")
-    password: str = Field(alias="DB_PASSWORD", default="331721")
+    password: str = Field(alias="DB_PASSWORD")  # 必填，从 .env / 环境变量读取，禁止写死
     echo: bool = Field(alias="DB_ECHO", default=False)
     pool_size: int = Field(alias="DB_POOL_SIZE", default=5)
     max_overflow: int = Field(alias="DB_MAX_OVERFLOW", default=10)

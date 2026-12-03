@@ -1,5 +1,12 @@
 import asyncio
+import os
+
 import aiomysql
+from dotenv import load_dotenv
+
+# 从项目根目录的 .env 读取数据库密码（密码不写进代码，.env 已被 .gitignore 忽略）
+load_dotenv()
+MYSQL_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
 
 
 # 从池子里借用连接来执行 SQL
@@ -23,7 +30,7 @@ async def main():
         host='127.0.0.1',
         port=3306,
         user='root',
-        password='331721',
+        password=MYSQL_PASSWORD,
         db='mysql',
         minsize=1,  # 池子最小连接数
         maxsize=5  # 池子最大连接数（决定了你的最大并发数）

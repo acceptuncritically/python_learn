@@ -3,14 +3,29 @@
 orm是一种编程技术，在面向对象编程和关系类数据库之间建立映射，
 无需编写SQL语句，通过操作对象的方式来与数据库进行交互
 """
+import os
+from datetime import datetime
+from urllib.parse import quote_plus
+
+from dotenv import load_dotenv
 from sqlalchemy import func, DateTime, String, Float
 from sqlalchemy.ext.asyncio import create_async_engine
 from fastapi import FastAPI
 from sqlalchemy.orm import DeclarativeBase, Mapped,mapped_column
-from datetime import datetime
 
-#创建异步引擎
-ASYNC_DATABASE_URL='mysql+aiomysql://root:331721@localhost:3306/FastAPI_first?charset=utf8'
+# 从项目根目录的 .env 读取数据库配置（密码不写进代码，.env 已被 .gitignore 忽略）
+load_dotenv()
+
+DB_USER = os.getenv("MYSQL_USER", "root")
+DB_PASSWORD = os.getenv("MYSQL_PASSWORD", "")
+DB_HOST = os.getenv("MYSQL_HOST", "127.0.0.1")
+DB_PORT = os.getenv("MYSQL_PORT", "3306")
+DB_NAME = "FastAPI_first"
+
+#创建异步引擎（密码做 URL 编码，避免特殊字符破坏连接串）
+ASYNC_DATABASE_URL = (
+    f"mysql+aiomysql://{DB_USER}:{quote_plus(DB_PASSWORD)}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8"
+)
 async_engine = create_async_engine(
     ASYNC_DATABASE_URL,
     echo=True, #输出sql日志
