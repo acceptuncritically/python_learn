@@ -1,0 +1,10 @@
+# 是asyncio的时间循环的代替方案，事件循环>默认asyncio的时间循环
+# pip install uvloop
+# windows 不支持uvloop
+import uvloop
+import asyncio
+
+asyncio.set_event_loop_policy(uvloop.EventLoopPolicy())
+#编写asyncio的代码，与之前写的代码一致
+#内部的事件循环自动化会变为uvloop
+asyncio.run(main())
